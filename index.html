@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Helical Savonius Wind Turbine | ISEF 2026–2027</title>
+<meta name="description" content="A helical-blade Savonius-type vertical-axis wind turbine with a faceted surface, by Tasbeeh Hasan. Design, math, photos and a calculator for the 2.5 m version.">
+<meta name="theme-color" content="#061b26">
+<meta property="og:title" content="Helical Savonius Wind Turbine">
+<meta property="og:description" content="Catches wind from any direction. Explore the math, the build and the results.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌀</text></svg>">
+<style>
+:root{--ink:#061b26;--sea:#0b3a4c;--deep:#0e4a5c;--foam:#e6f3f2;--mute:#9bb8c0;--sun:#ffb454;--line:rgba(230,243,242,.14);--serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--ink);color:var(--foam);font:17px/1.65 var(--sans);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(2.3rem,7vw,4.6rem)}h2{font-size:clamp(1.7rem,4.5vw,2.6rem);margin-bottom:.6em}h3{font-size:1.25rem;margin-bottom:.4em}
+p{max-width:62ch;color:#cfe2e4}p+p{margin-top:.9em}
+a{color:var(--sun)}
+nav{position:sticky;top:0;z-index:9;display:flex;gap:1.2rem;overflow-x:auto;padding:.8rem 1.2rem;background:rgba(6,27,38,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);scrollbar-width:none}
+nav a{color:var(--mute);text-decoration:none;font-size:.9rem;white-space:nowrap}nav a:hover,nav a.on{color:var(--sun)}
+nav b{font-family:var(--serif);color:var(--foam);margin-right:auto;white-space:nowrap}
+section{padding:clamp(3rem,9vw,6rem) 1.4rem;max-width:1040px;margin:auto}
+.hero{min-height:88vh;display:grid;align-items:center;gap:2rem;grid-template-columns:1.1fr .9fr;padding-top:2rem}
+.hero p{font-size:1.15rem;margin-top:1.1rem}
+.by{color:var(--mute);font-size:.95rem;margin-top:1.4rem}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
+.btn{padding:.75rem 1.3rem;border-radius:99px;background:var(--sun);color:#1a1100;font-weight:600;text-decoration:none}
+.btn.o{background:none;color:var(--foam);border:1px solid var(--line)}
+.rot{width:100%;max-width:420px;margin:auto;display:block}
+.spin{transform-origin:200px 200px;animation:sp var(--t,6s) linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.wind{animation:wd 2.4s ease-in-out infinite}.wind:nth-of-type(2){animation-delay:.5s}.wind:nth-of-type(3){animation-delay:1s}
+@keyframes wd{0%,100%{opacity:.15;transform:translateX(-14px)}50%{opacity:.8;transform:none}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div{padding:1.6rem 1.2rem;border-right:1px solid var(--line)}
+.stats strong{display:block;font:600 2.2rem var(--serif);color:var(--sun)}
+.stats span{color:var(--mute);font-size:.92rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem}
+.panel{background:var(--sea);border:1px solid var(--line);border-radius:14px;padding:1.5rem}
+.panel.s{border-left:4px solid var(--sun)}
+label{display:flex;justify-content:space-between;font-size:.95rem;margin-top:1rem;color:var(--mute)}label b{color:var(--foam)}
+input[type=range]{width:100%;accent-color:var(--sun);height:2rem}
+.out{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.2rem}
+.out div{background:var(--ink);border-radius:10px;padding:.8rem}
+.out strong{display:block;font:600 1.4rem var(--serif);color:var(--sun)}.out span{font-size:.8rem;color:var(--mute)}
+.tabs{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:.4rem 0 1.2rem}
+.tabs button{font:600 .95rem var(--sans);padding:.55rem 1.1rem;background:none;border:0;color:var(--mute);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--sun);color:#1a1100}
+.bar{height:2rem;border-radius:6px;background:var(--sea);margin:.5rem 0 1.1rem;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--deep);transition:width 1.4s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;padding-left:.7rem;font-size:.85rem;white-space:nowrap}
+.bar.sun i{background:var(--sun);color:#1a1100;font-weight:600}
+.tl{list-style:none;padding:0;border-left:2px solid var(--line);margin-left:.4rem}
+.tl li{padding:0 0 1.5rem 1.4rem;position:relative}
+.tl li:before{content:"";position:absolute;left:-7px;top:.5rem;width:12px;height:12px;border-radius:50%;background:var(--sun)}
+.tl li.f:before{background:var(--ink);border:2px solid var(--mute)}
+.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.6rem}
+.ph figure{background:var(--sea);border:1px solid var(--line);border-radius:12px;padding:.6rem}
+.ph img{width:100%;height:230px;object-fit:contain;display:block;border-radius:8px}
+.ph figcaption{font-size:.85rem;color:var(--mute);margin:.5rem .2rem .1rem}
+.bdg{display:inline-block;font-style:normal;font-size:.78rem;font-weight:600;padding:.1rem .7rem;border-radius:99px;margin-top:.4rem}.g{background:#2f9e6b;color:#fff}.y{background:var(--sun);color:#1a1100}.r{background:#c45a4a;color:#fff}
+svg text{fill:var(--mute);font:11px var(--sans)}
+details{border-bottom:1px solid var(--line);padding:.9rem 0}summary{cursor:pointer;font-weight:600}
+footer{text-align:center;color:var(--mute);padding:3rem 1.4rem 4rem;font-size:.9rem}
+.rv{opacity:0;transform:translateY(18px);transition:.8s}.rv.in{opacity:1;transform:none}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@media(max-width:760px){.hero,.two{grid-template-columns:1fr}.hero{min-height:auto}.stats div{border-right:0;border-bottom:1px solid var(--line)}.ph{grid-template-columns:1fr 1fr}.out{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav><b>Helical Savonius</b><a href="#why">Why</a><a href="#design">Design</a><a href="#explore">Explore</a><a href="#results">Results</a><a href="#money">Feasibility</a><a href="#build">Build</a><a href="#next">Next</a></nav>
+
+<section class="hero" id="top">
+<div>
+<h1>A wind turbine that doesn’t need to face the wind.</h1>
+<p>Rooftops, deserts and coastlines have gusty wind that keeps changing direction. This vertical-axis rotor uses twisted blades and a faceted surface to catch more of it, from every side.</p>
+<p class="by">Tasbeeh Hasan · ISEF 2026–2027</p>
+<div class="btns"><a class="btn" href="#explore">Try the calculators</a><a class="btn o" href="#results">See the results</a></div>
+</div>
+<svg class="rot" viewBox="0 0 400 400" role="img" aria-label="Top view of a two-bucket Savonius rotor spinning in the wind">
+<g class="wind" stroke="#9bb8c0" stroke-width="3" fill="none" stroke-linecap="round"><path d="M20 130h70m-14-12 14 12-14 12"/></g>
+<g class="wind" stroke="#9bb8c0" stroke-width="3" fill="none" stroke-linecap="round"><path d="M20 200h70m-14-12 14 12-14 12"/></g>
+<g class="wind" stroke="#9bb8c0" stroke-width="3" fill="none" stroke-linecap="round"><path d="M20 270h70m-14-12 14 12-14 12"/></g>
+<circle cx="250" cy="200" r="130" fill="none" stroke="#fff" stroke-opacity=".08" stroke-dasharray="4 8"/>
+<g transform="translate(50 0)"><g class="spin" id="spin">
+<path d="M110 200a45 45 0 0 1 90 0M200 200a45 45 0 0 0 90 0" fill="none" stroke="#ffb454" stroke-width="13" stroke-linecap="round"/>
+<circle cx="200" cy="200" r="9" fill="#e6f3f2"/></g></g>
+</svg>
+</section>
+
+<div class="stats rv" style="max-width:1040px;margin:auto">
+<div><strong data-n="0.15" data-d="2">0</strong><span>Power coefficient of a conventional Savonius rotor</span></div>
+<div><strong data-n="0.33" data-d="2" data-pre="0.28 to ">0</strong><span>Power coefficient of this design</span></div>
+<div><strong data-n="12" data-pre="12+" data-d="0">0</strong><span>Blade designs compared in CFD</span></div>
+<div><strong data-n="2.5" data-d="1" data-suf=" m">0</strong><span>Height of the full-size version</span></div>
+</div>
+
+<section id="why" class="rv">
+<h2>Why Savonius, and why it’s hard</h2>
+<div class="two"><div>
+<p>Horizontal-axis turbines are efficient in steady wind but need a yaw system to face it. A vertical-axis Savonius rotor works from any direction, starts at low speeds, and needs no yaw system.</p>
+<p>The catch is efficiency. Its torque comes mostly from drag, and a pure-drag device can’t beat a power coefficient of about 0.18. Real conventional rotors reach about 0.15.</p></div>
+<div class="panel s"><h3>The question</h3><p>Can the shape of the rotor itself close part of the gap, without adding moving parts?</p><p style="margin-top:1rem"><b>H1</b> Helical beats straight blades.<br><b>H2</b> A faceted surface beats a smooth one.<br><b>H3</b> Twist reduces torque fluctuation.<br><b>H4</b> It keeps turning when wind direction changes.</p></div></div>
+</section>
+
+<section id="design" class="rv">
+<h2>Two ideas working together</h2>
+<div class="two">
+<div class="panel"><h3>Helical blades</h3><p>The blades twist along the height, so some part always faces the wind. A straight Savonius pulses with every turn. The twist spreads the push evenly.</p></div>
+<div class="panel"><h3>Crystallized surface</h3><p>Angled facets change how air flows across the blade and help dust slide off. It is 3D-printed in PLA, so no moulds are needed.</p></div>
+</div>
+<p style="margin-top:1.5rem">Drive train: rotor on an 8 mm shaft, a timing belt from a 60 mm pulley to a 10 mm pulley (step-up ratio 6), then a DC generator, all on a laser-cut steel frame designed in SolidWorks.</p>
+</section>
+
+<section id="explore" class="rv">
+<h2>Explore the math</h2>
+<p style="margin-bottom:1.2rem">Drag the sliders. Every number comes from the equations in the paper.</p>
+<div class="two">
+<div class="panel"><h3>What would the 2.5 m version make?</h3>
+<p style="font-size:.9rem">P = ½ρAU³, with ρ = 1.2 kg/m³. Electrical output = Cp × efficiency × wind power.</p>
+<div class="tabs" role="group" aria-label="Rotor size"><button id="b0" aria-pressed="false">Prototype 0.40 × 0.25 m</button><button id="b1" aria-pressed="true">Full size 2.5 × 1.5 m</button></div>
+<label for="u">Wind speed <b id="uv"></b></label><input id="u" type="range" min="2" max="16" step=".5" value="8">
+<label for="hr">Hours a day at that speed <b id="hv"></b></label><input id="hr" type="range" min="1" max="24" step="1" value="8">
+<label for="c">Power coefficient Cp <b id="cv"></b></label><input id="c" type="range" min=".1" max=".5" step=".01" value=".30">
+<label for="ef">Belt × generator efficiency <b id="ev"></b></label><input id="ef" type="range" min=".4" max=".95" step=".01" value=".76">
+<div class="out"><div><strong id="pw"></strong><span>in the wind</span></div><div><strong id="pr"></strong><span>at the rotor</span></div><div><strong id="pe"></strong><span>electrical</span></div></div>
+<div class="out"><div><strong id="pb"></strong><span>Betz limit</span></div><div><strong id="en"></strong><span>per day</span></div><div><strong id="tg"></strong><span>of 6.5 kWh/day</span></div></div>
+<div class="out" style="grid-template-columns:repeat(2,1fr)"><div><strong id="cw"></strong><span>conventional Savonius (Cp 0.15), electrical</span></div><div><strong id="ce"></strong><span>conventional Savonius, per day</span></div></div>
+<p id="bt" style="font-size:.88rem;margin-top:1rem;color:var(--mute)">Swept area <span id="ar"></span>. Double the wind speed and the power goes up 8 times. Cp of this rotor is 0.28 to 0.33. The efficiency is an assumption until the full drive train is measured.</p></div>
+<div class="panel"><h3>How twist smooths the torque</h3>
+<p style="font-size:.9rem">From Eq. 18. Illustrative straight-rotor torque: mean 0.20 N·m, first ripple 0.10 N·m, second 0.04 N·m.</p>
+<label for="f">Total twist φ <b id="fv"></b></label><input id="f" type="range" min="0" max="180" step="5" value="90">
+<svg viewBox="0 0 320 150" width="100%" role="img" aria-label="Torque over one half-turn, straight versus twisted"><line x1="0" y1="75" x2="320" y2="75" stroke="#fff" stroke-opacity=".1"/><polyline id="ps" fill="none" stroke="#9bb8c0" stroke-width="2" stroke-dasharray="5 4"/><polyline id="pt" fill="none" stroke="#ffb454" stroke-width="3"/><text x="4" y="12">Torque over one half-turn</text><text x="4" y="144">dashed = straight, solid = twisted</text></svg>
+<div class="out"><div><strong id="r0"></strong><span>ripple, straight</span></div><div><strong id="r1"></strong><span>ripple, twisted</span></div><div><strong id="r2"></strong><span>reduction</span></div></div>
+<p style="font-size:.85rem;margin-top:.8rem;color:var(--mute)">At 180° the ideal torque is constant. In this model the mean torque doesn’t change, so a gain in Cp has to come from 3D flow effects.</p></div>
+</div>
+</section>
+
+<section id="results" class="rv">
+<h2>Results</h2>
+<p>Where this design sits against the conventional rotor and the physical limit.</p>
+<div style="margin-top:1.4rem">
+<div>Conventional Savonius</div><div class="bar"><i data-w="25.3">0.15</i></div>
+<div>Pure-drag ceiling, C<sub>D</sub> = 1.2</div><div class="bar"><i data-w="30">0.178</i></div>
+<div>This design</div><div class="bar sun"><i data-w="47.2">0.28 to 0.33</i></div>
+<div>Betz limit</div><div class="bar"><i data-w="100">0.593</i></div></div>
+<p>That is 1.9 to 2.2 times the conventional value, or 47 to 56% of the Betz limit. Because it is above the simple drag bound, flow turning and lift-like effects contribute.</p>
+<div class="panel" style="margin-top:1.6rem"><h3>Prototype power at the rotor (Cp 0.28 to 0.33)</h3>
+<div class="out"><div><strong>3.6–4.3</strong><span>W at 6 m/s</span></div><div><strong>8.6–10.1</strong><span>W at 8 m/s</span></div><div><strong>16.8–19.8</strong><span>W at 10 m/s</span></div></div></div>
+</section>
+
+<section id="money" class="rv">
+<h2>Business &amp; economic feasibility</h2>
+<p style="margin-bottom:1.2rem">This uses the daily energy from the calculator above. Move its sliders and every number here updates.</p>
+<div class="two">
+<div class="panel"><h3>Assumptions</h3>
+<div class="tabs" role="group" aria-label="Production mode"><button id="m0" aria-pressed="true">Prototype (single unit)</button><button id="m1" aria-pressed="false">Mass production (1,000+ units)</button></div>
+<label for="cx">Initial system cost (CAPEX) <b id="cxv"></b></label><input id="cx" type="range" min="5000" max="40000" step="500" value="20000">
+<label for="tf">Electricity tariff <b id="tfv"></b></label><input id="tf" type="range" min="1" max="5" step=".01" value="2.89">
+<label for="ox">Annual maintenance (OPEX) <b id="oxv"></b></label><input id="ox" type="range" min="100" max="2000" step="50" value="400">
+<label for="ls">Project lifespan <b id="lsv"></b></label><input id="ls" type="range" min="5" max="25" step="1" value="15">
+<p id="src" style="font-size:.88rem;margin-top:1rem;color:var(--mute)"></p></div>
+<div class="panel"><h3>Results</h3>
+<div class="out" style="grid-template-columns:repeat(2,1fr)">
+<div><strong id="fa"></strong><span>kWh per year</span></div>
+<div><strong id="fn"></strong><span>EGP net savings per year</span></div>
+<div><strong id="fp"></strong><span>years simple payback</span><em id="fb" class="bdg"></em></div>
+<div><strong id="fr"></strong><span>lifespan ROI</span></div>
+<div style="grid-column:1/-1"><strong id="fl"></strong><span id="fc"></span></div></div></div>
+</div>
+<div class="panel" style="margin-top:2rem"><h3>Cumulative cash flow</h3>
+<svg id="cf" viewBox="0 0 640 300" width="100%" role="img" aria-label="Cumulative net cash flow in EGP by year, with the break-even point"></svg>
+<p id="be" style="font-size:.92rem;margin-top:.6rem"></p></div>
+</section>
+
+<section id="build" class="rv">
+<h2>How it was built</h2>
+<ul class="tl">
+<li><b>Literature review.</b> Existing Savonius designs and their limits.</li>
+<li><b>CFD comparison.</b> More than 12 blade designs in ANSYS Fluent, 2D then 3D.</li>
+<li><b>Final rotor.</b> Helical blades with a faceted surface, modelled in CAD.</li>
+<li><b>3D printing.</b> PLA, printed without moulds.</li>
+<li><b>First wind test.</b> The frame wobbled and spoiled measurements.</li>
+<li><b>Redesign.</b> A new laser-cut steel frame designed in SolidWorks. The rotor now runs on it.</li>
+<li class="f"><b>Next:</b> control rotors and the 2.5 m build.</li></ul>
+<div class="ph">
+<figure><img src="img/first.webp" alt="First prototype on a lab stand with the belt-driven generator" loading="lazy"><figcaption>First prototype</figcaption></figure>
+<figure><img src="img/test.jpg" alt="Prototype spinning in front of large fans" loading="lazy"><figcaption>First wind test</figcaption></figure>
+<figure><img src="img/final.webp" alt="Final prototype inside the laser-cut steel frame" loading="lazy"><figcaption>Final prototype on the steel frame</figcaption></figure>
+<figure><img src="img/print.jpg" alt="The rotor mid-print in PLA" loading="lazy"><figcaption>Printing the twist</figcaption></figure>
+<figure><img src="img/frame.jpg" alt="SolidWorks model of the steel frame" loading="lazy"><figcaption>Frame in SolidWorks</figcaption></figure>
+<figure><img src="img/rotor.jpg" alt="The finished faceted rotor" loading="lazy"><figcaption>The faceted rotor</figcaption></figure>
+</div>
+</section>
+
+<section id="next" class="rv">
+<h2>What comes next</h2>
+<div class="two"><div class="panel"><h3>Prove it further</h3><p>Build a straight-blade rotor and a smooth-surface rotor of the same size, to separate what the twist and the facets each add. Test at more wind speeds and in natural wind.</p></div>
+<div class="panel"><h3>Scale it</h3><p>Study twist angle, blade count, aspect ratio and facet geometry. Build and test the 2.5 m version in lighter, stronger materials.</p></div></div>
+<details style="margin-top:2rem"><summary>Limitations I’m aware of</summary><p>Fan wind is steadier than natural wind. Small rotors in a test section feel blockage. PLA printing adds surface roughness that may interact with the facets. Reynolds number is about 6 times larger at full scale, so the surface effect must be re-evaluated.</p></details>
+<details><summary>References</summary><p style="font-size:.9rem">Savonius (1928); Betz (1926); Akwa et al. (2012), Renew. Sustain. Energy Rev. 16(5); Scheaua et al. (2021), Energies 14(7), 1962; Menet (2004); Saha &amp; Rajkumar (2006); Kamoji et al. (2009); Kacprzak et al. (2013).</p></details>
+</section>
+
+<footer>Tasbeeh Hasan · Helical Savonius-type vertical-axis wind turbine · ISEF 2026–2027<br>Thank you for scanning.</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
+ e.target.querySelectorAll('[data-n]').forEach(c=>{const n=+c.dataset.n,d=+c.dataset.d,t0=performance.now();
+  (function s(t){const p=Math.min(1,(t-t0)/1200),v=n*(1-Math.pow(1-p,3));c.textContent=(c.dataset.pre||'')+(c.dataset.pre==='12+'?'':v.toFixed(d))+(c.dataset.suf||'');if(p<1)requestAnimationFrame(s)})(t0)});
+ e.target.querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%');io.unobserve(e.target)}),{threshold:.25});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const nl=[...document.querySelectorAll('nav a')],so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nl.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50%'});
+document.querySelectorAll('section[id]').forEach(s=>so.observe(s));
+// calculator
+const SZ=[{h:.40,d:.25},{h:2.5,d:1.5}];let S=SZ[1];
+const f=(v,d=1)=>v.toLocaleString('en',{maximumFractionDigits:d,minimumFractionDigits:d});
+const W=v=>v>=1000?f(v/1000,2)+' kW':f(v,v<10?2:1)+' W';
+function calc(){
+ const U=+$('u').value,hr=+$('hr').value,C=+$('c').value,E=+$('ef').value,A=S.h*S.d,P=.5*1.2*A*U**3,Pr=C*P,Pe=Pr*E,en=Pe*hr/1000;
+ $('uv').textContent=U+' m/s';$('hv').textContent=hr+' h';$('cv').textContent=f(C,2);$('ev').textContent=Math.round(E*100)+'%';
+ $('ar').textContent=f(A,2)+' m²';$('pw').textContent=W(P);$('pb').textContent=W(16/27*P);$('pr').textContent=W(Pr);$('pe').textContent=W(Pe);
+ $('en').textContent=f(en,en<1?3:2)+' kWh';$('tg').textContent=Math.round(en/6.5*100)+'%';$('cw').textContent=W(.15*P*E);$('ce').textContent=f(.15*P*E*hr/1000,2)+' kWh';window.kwhDay=en;typeof fin=='function'&&fin();
+ $('spin').style.setProperty('--t',(14/U).toFixed(2)+'s')}
+['u','hr','c','ef'].forEach(i=>$(i).addEventListener('input',calc));
+[0,1].forEach(i=>$('b'+i).addEventListener('click',()=>{S=SZ[i];$('b0').setAttribute('aria-pressed',i==0);$('b1').setAttribute('aria-pressed',i==1);calc()}));calc();
+// twist demo (Eq. 18, harmonics 1 and 2)
+const A_=[.10,.04],T0=.2,N=80;
+const T=(th,p,tw)=>A_.reduce((t,a,i)=>{const k=i+1,at=tw&&p>0?Math.sin(k*p)/(k*p):1;return t+a*at*Math.cos(2*k*th+(tw?k*p:0))},T0);
+const rip=(p,tw)=>{let a=-9,b=9;for(let i=0;i<=N;i++){const v=T(Math.PI*i/N,p,tw);a=Math.max(a,v);b=Math.min(b,v)}return(a-b)/T0};
+function tw(){const d=+$('f').value,p=d*Math.PI/180;$('fv').textContent=d+'°';
+ const pts=t=>Array.from({length:N+1},(_,i)=>(i/N*320).toFixed(1)+','+(75-(T(Math.PI*i/N,p,t)-T0)*330).toFixed(1)).join(' ');
+ $('ps').setAttribute('points',pts(0));$('pt').setAttribute('points',pts(1));
+ const a=rip(p,0),b=rip(p,1);$('r0').textContent=f(a,2);$('r1').textContent=f(b,2);$('r2').textContent=d?Math.round((1-b/a)*100)+'%':'0%'}
+$('f').addEventListener('input',tw);tw();
+</script>
+<script>
+const MC=[20000,9000];
+function fin(){
+ const kd=window.kwhDay||0,cx=+$('cx').value,tf=+$('tf').value,ox=+$('ox').value,L=+$('ls').value;
+ $('cxv').textContent=f(cx,0)+' EGP';$('tfv').textContent=f(tf,2)+' EGP/kWh';$('oxv').textContent=f(ox,0)+' EGP/yr';$('lsv').textContent=L+' years';
+ const ak=kd*365,net=ak*tf-ox,pb=net>0?cx/net:Infinity,cost=cx+ox*L,roi=(ak*tf*L-cost)/cost*100,lc=ak>0?cost/(ak*L):Infinity;
+ $('src').textContent='Energy used: '+f(kd,2)+' kWh/day from the '+(S.h>1?'full-size (2.5 m)':'prototype')+' rotor above.';
+ $('fa').textContent=f(ak,0);$('fn').textContent=f(net,0);$('fr').textContent=f(roi,0)+'%';
+ $('fp').textContent=isFinite(pb)?f(pb,1):'None';
+ const b=$('fb');b.className='bdg '+(pb<4?'g':pb<=7?'y':'r');b.textContent=pb<4?'Highly Viable':pb<=7?'Moderate':'High Payback';
+ $('fl').textContent=isFinite(lc)?f(lc,2)+' EGP/kWh':'n/a';
+ $('fc').textContent=isFinite(lc)?'levelized cost of energy, '+(lc<tf?'below':'above')+' the '+f(tf,2)+' EGP/kWh grid tariff':'levelized cost of energy';
+ const ye=-cx+net*L,mn=Math.min(-cx,ye,0),mx=Math.max(-cx,ye,0),l=64,r=16,t=14,bt=34,sx=y=>l+y/L*(640-l-r),sy=v=>t+(mx-v)/((mx-mn)||1)*(300-t-bt);
+ let g=`<line x1="${l}" x2="${640-r}" y1="${sy(0)}" y2="${sy(0)}" stroke="#fff" stroke-opacity=".35"/><text x="${l-6}" y="${sy(0)+4}" text-anchor="end">0</text><text x="${l-6}" y="${sy(mn)+4}" text-anchor="end">${f(mn,0)}</text>`;
+ if(mx>0)g+=`<text x="${l-6}" y="${sy(mx)+4}" text-anchor="end">${f(mx,0)}</text>`;
+ let pts=[];for(let y=0;y<=L;y++){pts.push(sx(y)+','+sy(-cx+net*y))}
+ g+=`<polyline fill="none" stroke="#ffb454" stroke-width="3" points="${pts.join(' ')}"/>`;
+ for(let y=0;y<=L;y+=L>15?5:L>10?2:1)g+=`<text x="${sx(y)}" y="${300-10}" text-anchor="middle">${y}</text>`;
+ g+=`<text x="${(l+640-r)/2}" y="${300-0}" text-anchor="middle" style="font-size:10px">years (EGP on the vertical axis)</text>`;
+ if(pb<=L){g+=`<circle cx="${sx(pb)}" cy="${sy(0)}" r="6" fill="#2f9e6b" stroke="#fff" stroke-width="2"/><text x="${Math.min(sx(pb)+10,640-110)}" y="${sy(0)-10}" style="fill:#e6f3f2;font-size:12px">Break-even, year ${f(pb,1)}</text>`}
+ $('cf').innerHTML=g;
+ $('be').textContent=pb<=L?'The system pays for itself in year '+f(pb,1)+' and then earns about '+f(net,0)+' EGP a year.':net>0?'At these settings it does not pay back within '+L+' years. It would take '+f(pb,1)+' years.':'At these settings the energy saved does not cover the yearly maintenance, so it never pays back.'}
+['cx','tf','ox','ls'].forEach(i=>$(i).addEventListener('input',fin));
+[0,1].forEach(i=>$('m'+i).addEventListener('click',()=>{$('cx').value=MC[i];$('m0').setAttribute('aria-pressed',i==0);$('m1').setAttribute('aria-pressed',i==1);fin()}));
+fin();
+</script>
+</body>
+</html>
